@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated FoodBridge user profile with role and operational details",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "role": { "type": "string", "enum": ["donor", "ngo", "volunteer", "admin"] },
+        "organisationName": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "address": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "city": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "preferredCategories": { "type": "array", "description": "Up to 10 food category preferences" },
+        "capacityKg": { "type": "number" },
+        "availabilityStatus": { "type": "string", "enum": ["available", "busy", "offline"] },
+        "vehicleType": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "bio": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Organisation": {
+      "title": "Organisation",
+      "description": "Donor venue or NGO charity operational directory profile for matching and mapping",
+      "type": "object",
+      "properties": {
+        "orgId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "orgType": { "type": "string", "enum": ["donor", "ngo"] },
+        "categoryPreferences": { "type": "array", "description": "Up to 10 food categories" },
+        "capacityKg": { "type": "number" },
+        "availability": { "type": "string", "enum": ["open", "limited", "closed"] },
+        "pickupHours": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "verified": { "type": "boolean" },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orgId", "ownerId", "name", "orgType", "availability", "address", "city", "createdAt", "updatedAt"]
+    },
+    "Donation": {
+      "title": "Donation",
+      "description": "Surplus edible food listing created by a verified food donor",
+      "type": "object",
+      "properties": {
+        "donationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "foodName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": {
+          "type": "string",
+          "enum": ["Prepared Meals", "Bakery & Bread", "Fresh Produce", "Dairy & Chilled", "Packaged & Dry", "Beverages"]
+        },
+        "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "tags": { "type": "array", "description": "Up to 8 listing tags" },
+        "imageUrl": { "type": "string", "minLength": 0, "maxLength": 180000 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "enum": ["kg", "meals", "trays", "boxes", "liters"] },
+        "estimatedKg": { "type": "number" },
+        "preparedAt": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "pickupDeadline": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "storageCondition": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "handlingNotes": { "type": "string", "minLength": 0, "maxLength": 600 },
+        "safetyConfirmed": { "type": "boolean" },
+        "pickupAddress": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["AVAILABLE", "REQUESTED", "ACCEPTED", "PICKUP SCHEDULED", "COLLECTED", "DELIVERED", "COMPLETED", "CANCELLED", "EXPIRED"]
+        },
+        "acceptedRequestId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "acceptedNgoId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "acceptedNgoName": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "assignedVolunteerId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "assignedVolunteerName": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "donationId", "donorId", "donorName", "foodName", "category", "description",
+        "quantity", "unit", "estimatedKg", "preparedAt", "pickupDeadline",
+        "storageCondition", "safetyConfirmed", "pickupAddress", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "DonationRequest": {
+      "title": "DonationRequest",
+      "description": "NGO claim request for a specific food donation",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ngoId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ngoName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "foodName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "requestedQuantity": { "type": "number" },
+        "pickupWindow": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REJECTED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "donationId", "donorId", "ngoId", "ngoName", "foodName", "requestedQuantity", "pickupWindow", "status", "createdAt", "updatedAt"]
+    },
+    "VolunteerTask": {
+      "title": "VolunteerTask",
+      "description": "Pickup and delivery logistics task coordinated by a volunteer",
+      "type": "object",
+      "properties": {
+        "taskId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "ngoId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ngoName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "volunteerId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "volunteerName": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "foodName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "quantityLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pickupAddress": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "dropoffAddress": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "dropoffLat": { "type": "number" },
+        "dropoffLng": { "type": "number" },
+        "pickupDeadline": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN", "PICKUP SCHEDULED", "COLLECTED", "DELIVERED", "COMPLETED", "CANCELLED"]
+        },
+        "deliveryNotes": { "type": "string", "minLength": 0, "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "taskId", "donationId", "donorId", "donorName", "ngoId", "ngoName",
+        "foodName", "quantityLabel", "pickupAddress", "dropoffAddress",
+        "pickupDeadline", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification for donation requests, pickups, and deliveries",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["request", "accepted", "pickup", "delivered", "completed", "system"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "read": { "type": "boolean" },
+        "linkRoute": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notificationId", "userId", "type", "title", "message", "read", "createdAt"]
+    },
+    "ImpactRecord": {
+      "title": "ImpactRecord",
+      "description": "Completed food rescue ledger entry for transparent impact analytics",
+      "type": "object",
+      "properties": {
+        "recordId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "ngoId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ngoName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "volunteerId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "quantityKg": { "type": "number" },
+        "estimatedMeals": { "type": "number" },
+        "estimatedCo2Kg": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recordId", "donationId", "donorId", "donorName", "ngoId", "ngoName", "category", "quantityKg", "estimatedMeals", "estimatedCo2Kg", "completedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and role settings"
+    },
+    "/organisations/{orgId}": {
+      "schema": { "$ref": "#/entities/Organisation" },
+      "description": "Operational profiles for donor venues and NGO organisations"
+    },
+    "/donations/{donationId}": {
+      "schema": { "$ref": "#/entities/Donation" },
+      "description": "Food donation listings and lifecycle states"
+    },
+    "/donationRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/DonationRequest" },
+      "description": "NGO claim requests for food donations"
+    },
+    "/volunteerTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/VolunteerTask" },
+      "description": "Volunteer pickup and delivery tasks"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User in-app notifications"
+    },
+    "/impactRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/ImpactRecord" },
+      "description": "Completed redistribution impact ledger"
+    }
+  }
+}

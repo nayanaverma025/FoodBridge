@@ -1,0 +1,6 @@
+{
+  "name": "FoodBridge",
+  "description": "Rescue Food. Reduce Waste. Feed Communities. An AI-powered food donation and redistribution platform connecting food donors, NGOs, and volunteers.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
